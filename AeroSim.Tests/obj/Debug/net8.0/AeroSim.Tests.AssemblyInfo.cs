@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AeroSim.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cde9326b02146e3d3091c060deabea0b0a4174d5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6d58f2489909eaa3678175dc35a1d490019c0443")]
 [assembly: System.Reflection.AssemblyProductAttribute("AeroSim.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AeroSim.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
