@@ -67,6 +67,25 @@ public sealed class DroneTests
         Assert.Equal(DroneState.Idle, drone.DroneState);
     }
 
+    [Fact]
+    public void UpdatePosition_WithValidPosition_UpdatesCurrentPosition()
+    {
+        Drone drone = CreateDrone();
+        var newPosition = new Position(42.37, -71.05, 120);
+
+        drone.UpdatePosition(newPosition);
+
+        Assert.Same(newPosition, drone.CurrentPosition);
+    }
+
+    [Fact]
+    public void UpdatePosition_WithNullPosition_ThrowsArgumentNullException()
+    {
+        Drone drone = CreateDrone();
+
+        Assert.Throws<ArgumentNullException>(() => drone.UpdatePosition(null!));
+    }
+
     private static Drone CreateDrone(
         string id = "UAV-001",
         double batteryPercentage = 80,

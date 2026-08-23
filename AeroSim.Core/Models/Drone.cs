@@ -59,7 +59,7 @@ public sealed class Drone
 
     public string Id { get; }
 
-    public Position CurrentPosition { get; }
+    public Position CurrentPosition { get; private set; }
 
     public Position HomePosition { get; }
 
@@ -76,5 +76,10 @@ public sealed class Drone
     public void ChangeState(DroneState nextState)
     {
         DroneState = FlightStateMachine.Transition(DroneState, nextState);
+    }
+
+    public void UpdatePosition(Position newPosition)
+    {
+        CurrentPosition = newPosition ?? throw new ArgumentNullException(nameof(newPosition));
     }
 }

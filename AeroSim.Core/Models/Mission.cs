@@ -33,5 +33,35 @@ public sealed class Mission
 
     public IReadOnlyList<Waypoint> Waypoints { get; }
 
-    public MissionStatus MissionStatus { get; }
+    public MissionStatus MissionStatus { get; private set; }
+
+    public void Start()
+    {
+        if (MissionStatus != MissionStatus.Pending)
+        {
+            throw new InvalidOperationException($"Cannot start a mission with status {MissionStatus}.");
+        }
+
+        MissionStatus = MissionStatus.InProgress;
+    }
+
+    public void Complete()
+    {
+        if (MissionStatus != MissionStatus.InProgress)
+        {
+            throw new InvalidOperationException($"Cannot complete a mission with status {MissionStatus}.");
+        }
+
+        MissionStatus = MissionStatus.Completed;
+    }
+
+    public void Abort()
+    {
+        if (MissionStatus is not (MissionStatus.Pending or MissionStatus.InProgress))
+        {
+            throw new InvalidOperationException($"Cannot abort a mission with status {MissionStatus}.");
+        }
+
+        MissionStatus = MissionStatus.Aborted;
+    }
 }
