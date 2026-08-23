@@ -1,0 +1,85 @@
+using AeroSim.Core.Enums;
+using AeroSim.Core.Models;
+
+namespace AeroSim.Tests;
+
+public sealed class DroneTests
+{
+    private static readonly Position ValidPosition = new(42.3601, -71.0589, 100);
+
+    [Fact]
+    public void Constructor_WithValidValues_CreatesDrone()
+    {
+        Drone drone = CreateDrone();
+
+        Assert.Equal("UAV-001", drone.Id);
+        Assert.Same(ValidPosition, drone.CurrentPosition);
+        Assert.Same(ValidPosition, drone.HomePosition);
+        Assert.Equal(80, drone.BatteryPercentage);
+        Assert.Equal(5, drone.SpeedMetersPerSecond);
+        Assert.Equal(-65, drone.SignalStrengthDbm);
+        Assert.True(drone.IsConnected);
+    }
+
+    [Fact]
+    public void Constructor_WithBatteryBelowZero_ThrowsArgumentOutOfRangeException()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => CreateDrone(batteryPercentage: -1));
+    }
+
+    [Fact]
+    public void Constructor_WithBatteryAboveOneHundred_ThrowsArgumentOutOfRangeException()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => CreateDrone(batteryPercentage: 101));
+    }
+
+    [Fact]
+    public void Constructor_WithNegativeSpeed_ThrowsArgumentOutOfRangeException()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => CreateDrone(speedMetersPerSecond: -0.1));
+    }
+
+    [Fact]
+    public void Constructor_WithValidSignalStrength_AcceptsValue()
+    {
+        Drone drone = CreateDrone(signalStrengthDbm: -85);
+
+        Assert.Equal(-85, drone.SignalStrengthDbm);
+    }
+
+    [Fact]
+    public void Constructor_WithInvalidSignalStrength_ThrowsArgumentOutOfRangeException()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => CreateDrone(signalStrengthDbm: 10));
+    }
+
+    [Fact]
+    public void Constructor_WithEmptyId_ThrowsArgumentException()
+    {
+        Assert.Throws<ArgumentException>(() => CreateDrone(id: string.Empty));
+    }
+
+    [Fact]
+    public void Constructor_SetsInitialStateToIdle()
+    {
+        Drone drone = CreateDrone();
+
+        Assert.Equal(DroneState.Idle, drone.DroneState);
+    }
+
+    private static Drone CreateDrone(
+        string id = "UAV-001",
+        double batteryPercentage = 80,
+        double speedMetersPerSecond = 5,
+        double signalStrengthDbm = -65)
+    {
+        return new Drone(
+            id,
+            ValidPosition,
+            ValidPosition,
+            batteryPercentage,
+            speedMetersPerSecond,
+            signalStrengthDbm,
+            isConnected: true);
+    }
+}

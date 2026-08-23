@@ -1,0 +1,11 @@
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\bin\Debug\net8.0\AeroSim.Core.deps.json
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\bin\Debug\net8.0\AeroSim.Core.dll
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\bin\Debug\net8.0\AeroSim.Core.pdb
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\AeroSim.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\AeroSim.Core.AssemblyInfoInputs.cache
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\AeroSim.Core.AssemblyInfo.cs
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\AeroSim.Core.csproj.CoreCompileInputs.cache
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\AeroSim.Core.dll
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\refint\AeroSim.Core.dll
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\AeroSim.Core.pdb
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\ref\AeroSim.Core.dll

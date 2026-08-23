@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroSim.Core", "AeroSim.Core\AeroSim.Core.csproj", "{AD30460C-81AE-4954-90CE-E23D0622213F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroSim.Tests", "AeroSim.Tests\AeroSim.Tests.csproj", "{9EDAB028-F08B-4A11-AF34-9D9B4B19C19A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AD30460C-81AE-4954-90CE-E23D0622213F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD30460C-81AE-4954-90CE-E23D0622213F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD30460C-81AE-4954-90CE-E23D0622213F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD30460C-81AE-4954-90CE-E23D0622213F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9EDAB028-F08B-4A11-AF34-9D9B4B19C19A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9EDAB028-F08B-4A11-AF34-9D9B4B19C19A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9EDAB028-F08B-4A11-AF34-9D9B4B19C19A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9EDAB028-F08B-4A11-AF34-9D9B4B19C19A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
