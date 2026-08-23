@@ -100,3 +100,4 @@ C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Tests\obj\Debug\net8.0\refint\AeroS
 C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Tests\obj\Debug\net8.0\AeroSim.Tests.pdb
 C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Tests\obj\Debug\net8.0\AeroSim.Tests.genruntimeconfig.cache
 C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Tests\obj\Debug\net8.0\ref\AeroSim.Tests.dll
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Tests\obj\Debug\net8.0\AeroSim.Tests.sourcelink.json

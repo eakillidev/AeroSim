@@ -9,3 +9,4 @@ C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\AeroSim.Core.
 C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\refint\AeroSim.Core.dll
 C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\AeroSim.Core.pdb
 C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\ref\AeroSim.Core.dll
+C:\Users\Emre\Github\AeroSim\AeroSim\AeroSim.Core\obj\Debug\net8.0\AeroSim.Core.sourcelink.json
