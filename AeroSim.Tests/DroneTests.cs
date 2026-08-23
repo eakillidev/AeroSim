@@ -86,6 +86,58 @@ public sealed class DroneTests
         Assert.Throws<ArgumentNullException>(() => drone.UpdatePosition(null!));
     }
 
+    [Fact]
+    public void ConsumeBattery_WithValidConsumption_DecreasesBattery()
+    {
+        Drone drone = CreateDrone(batteryPercentage: 80);
+
+        drone.ConsumeBattery(5);
+
+        Assert.Equal(75, drone.BatteryPercentage);
+    }
+
+    [Fact]
+    public void ConsumeBattery_WithFractionalConsumption_DecreasesBatteryPrecisely()
+    {
+        Drone drone = CreateDrone(batteryPercentage: 80);
+
+        drone.ConsumeBattery(1.5);
+
+        Assert.Equal(78.5, drone.BatteryPercentage);
+    }
+
+    [Fact]
+    public void ConsumeBattery_WhenConsumptionExceedsRemainingBattery_ClampsToZero()
+    {
+        Drone drone = CreateDrone(batteryPercentage: 3);
+
+        drone.ConsumeBattery(10);
+
+        Assert.Equal(0, drone.BatteryPercentage);
+    }
+
+    [Fact]
+    public void ConsumeBattery_WithZeroConsumption_LeavesBatteryUnchanged()
+    {
+        Drone drone = CreateDrone(batteryPercentage: 80);
+
+        drone.ConsumeBattery(0);
+
+        Assert.Equal(80, drone.BatteryPercentage);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    public void ConsumeBattery_WithInvalidConsumption_ThrowsArgumentOutOfRangeException(
+        double consumption)
+    {
+        Drone drone = CreateDrone();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => drone.ConsumeBattery(consumption));
+    }
+
     private static Drone CreateDrone(
         string id = "UAV-001",
         double batteryPercentage = 80,

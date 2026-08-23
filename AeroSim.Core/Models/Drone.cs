@@ -63,7 +63,7 @@ public sealed class Drone
 
     public Position HomePosition { get; }
 
-    public double BatteryPercentage { get; }
+    public double BatteryPercentage { get; private set; }
 
     public double SpeedMetersPerSecond { get; }
 
@@ -81,5 +81,18 @@ public sealed class Drone
     public void UpdatePosition(Position newPosition)
     {
         CurrentPosition = newPosition ?? throw new ArgumentNullException(nameof(newPosition));
+    }
+
+    public void ConsumeBattery(double percentage)
+    {
+        if (!double.IsFinite(percentage) || percentage < 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(percentage),
+                percentage,
+                "Battery consumption must be a finite, non-negative value.");
+        }
+
+        BatteryPercentage = Math.Max(0, BatteryPercentage - percentage);
     }
 }

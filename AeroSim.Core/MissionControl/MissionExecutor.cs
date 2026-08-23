@@ -1,6 +1,7 @@
 using AeroSim.Core.Enums;
 using AeroSim.Core.Models;
 using AeroSim.Core.Navigation;
+using AeroSim.Core.Power;
 using AeroSim.Core.Safety;
 
 namespace AeroSim.Core.MissionControl;
@@ -34,10 +35,7 @@ public static class MissionExecutor
                     totalDistanceMeters);
             }
 
-            totalDistanceMeters += DistanceCalculator.CalculateDistanceMeters(
-                drone.CurrentPosition,
-                waypoint.Position);
-            drone.UpdatePosition(waypoint.Position);
+            totalDistanceMeters += TravelTo(drone, waypoint.Position);
             waypointsCompleted++;
         }
 
@@ -131,14 +129,23 @@ public static class MissionExecutor
     private static double ReturnHomeAndLand(Drone drone)
     {
         drone.ChangeState(DroneState.ReturningHome);
-
-        double returnDistanceMeters = DistanceCalculator.CalculateDistanceMeters(
-            drone.CurrentPosition,
-            drone.HomePosition);
-        drone.UpdatePosition(drone.HomePosition);
-
+        double returnDistanceMeters = TravelTo(drone, drone.HomePosition);
         LandDrone(drone);
         return returnDistanceMeters;
+    }
+
+    private static double TravelTo(Drone drone, Position destination)
+    {
+        double distanceMeters = DistanceCalculator.CalculateDistanceMeters(
+            drone.CurrentPosition,
+            destination);
+        double batteryConsumption = BatteryConsumptionCalculator.CalculateConsumptionPercentage(
+            distanceMeters);
+
+        drone.UpdatePosition(destination);
+        drone.ConsumeBattery(batteryConsumption);
+
+        return distanceMeters;
     }
 
     private static void LandDrone(Drone drone)
